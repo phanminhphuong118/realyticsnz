@@ -235,7 +235,7 @@ export const searchProperties = async ({
       earliest_listing AS (
         SELECT realestate_url
         FROM property_listing
-        WHERE listing_date >= NOW() - INTERVAL '168 hours'
+        -- WHERE listing_date >= NOW() - INTERVAL '168 hours'
         GROUP BY realestate_url
       ),
       combined AS (
@@ -286,7 +286,7 @@ export const select20latestHouseSales = async () => {
         realestate_url,
         MIN(listing_date) AS earliest_listing_date
       FROM property_listing
-      WHERE listing_date >= NOW() - INTERVAL '168 hours'
+      -- WHERE listing_date >= NOW() - INTERVAL '168 hours'
       GROUP BY realestate_url
     )
 
