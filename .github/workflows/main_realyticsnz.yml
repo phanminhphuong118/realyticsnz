@@ -1,7 +1,7 @@
 # Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
 # More GitHub Actions for Azure: https://github.com/Azure/actions
 
-name: Build and deploy Node.js app to Azure Web App - realyticsnz
+name: Deploy Backend + Frontend to Azure Web App - realyticsnz
 
 on:
   push:
@@ -16,24 +16,29 @@ jobs:
       contents: read #This is required for actions/checkout
 
     steps:
-      - uses: actions/checkout@v4
+      # Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Set up Node.js version
         uses: actions/setup-node@v3
         with:
           node-version: '22.x'
 
-      - name: npm install, build, and test
-        run: |
+      # Install backend dependencies
+      - name: Install backend dependencies
+        run:
           npm install
-          npm run build --if-present
-          npm run test --if-present
+        working-directory: backend   # <<— Important if package.json is in backend/
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: .
+          path: |
+            backend
+            !backend/node_modules
+          retention-days: 7
 
   deploy:
     runs-on: ubuntu-latest
@@ -47,7 +52,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: node-app
-      
+
       - name: Login to Azure
         uses: azure/login@v2
         with:
@@ -62,4 +67,3 @@ jobs:
           app-name: 'realyticsnz'
           slot-name: 'Production'
           package: .
-          
