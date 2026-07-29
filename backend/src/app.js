@@ -45,6 +45,9 @@ app.use('/api/propertycv', capitalvalue);
 import propertyprice from './routes/priceRoutes.js';
 app.use('/api/propertyprice', propertyprice);
 
+import tableauRoutes from './routes/tableauRoutes.js';
+app.use('/api/tableau', tableauRoutes);
+
 // ✅ SPA fallback LAST
 app.use((req, res) => {
   if (MAINTENANCE_MODE) {
@@ -58,7 +61,7 @@ app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
 // ✅ DB connects separately — won't crash server if it fails
 // import { connectDB } from './config/db.js';
-import { connectDB } from './config/db_local.js';
+import { connectDB } from './config/db.js';
 
 connectDB().catch(err => {
   console.error('❌ DB connection failed:', err.message);

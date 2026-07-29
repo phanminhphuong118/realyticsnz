@@ -22,7 +22,7 @@
 
 -- CREATE TABLE cv_most_recent (
 --     id INT PRIMARY KEY,
---     cv_date_text NVARCHAR(255) NOT NULL,
+--     cv_date DATETIME,
 --     cv_value_text NVARCHAR(255) NOT NULL,
 --     cv_value DECIMAL(15,2) NOT NULL,
 --     created_at DATETIME DEFAULT GETDATE(),

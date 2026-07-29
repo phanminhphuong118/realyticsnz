@@ -22,7 +22,7 @@
 
 -- CREATE TABLE public.cv_most_recent (
 --    id INT PRIMARY KEY,
---    cv_date_text VARCHAR(255) NOT NULL,
+--    cv_date DATE,
 --    cv_value_text VARCHAR(255) NOT NULL,
 --    cv_value DECIMAL(15,2) NOT NULL,
 --    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

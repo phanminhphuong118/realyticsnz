@@ -1,23 +1,18 @@
-// import {  selectPropertyIDByAddressLandArea, insertPropertyInfo, 
-//           updatePropertyURLByID, selectRandomImageURLs, 
-//           selectDistinctSuburb, selectDistinctDistrict, checkDistinctSuburbsFromDistricts,
-//           searchProperties, select20latestHouseSales, selectSalesCount,
-//           selectAllAddresses, updatePropertyGeoJsonSuburb} from '../models/property.js';
-import {  selectPropertyIDByAddressLandArea, insertPropertyInfo, 
+import {  selectPropertyIDByAddressFloorArea, selectPropertyIDByURL, insertPropertyInfo, 
             updatePropertyURLByID, selectRandomImageURLs, 
             selectDistinctSuburb, selectDistinctDistrict, checkDistinctSuburbsFromDistricts,
             searchProperties, select20latestHouseSales, selectSalesCount,
-            selectAllAddresses, updatePropertyGeoJsonSuburb} from '../models_local/property.js';
-import {  addressLandAreaSchema, newpropertySchema, propertyURLSchema, selectSuburbSchema,
-          searchPropertiesSchema } from '../validators/groupingvalidators.js';
+            selectAllAddresses, updatePropertyGeoJsonSuburb, updatePropertyDetailsByID} from '../models/property.js';
+import {  addressFloorAreaSchema, newpropertySchema, propertyURLSchema, selectSuburbSchema,
+          searchPropertiesSchema, propertyDetailsSchema } from '../validators/groupingvalidators.js';
 
-export const getPropertyIDByAddressLandArea = async (req, res) => {
+export const getPropertyIDByAddressFloorArea = async (req, res) => {
     try {
         // Validation
-        const validatedData = await addressLandAreaSchema.validate(req.query, { abortEarly: false });
+        const validatedData = await addressFloorAreaSchema.validate(req.query, { abortEarly: false });
     
         // Call model
-        const result = await selectPropertyIDByAddressLandArea(validatedData);
+        const result = await selectPropertyIDByAddressFloorArea(validatedData);
         
         res.json(result);
     
@@ -27,6 +22,24 @@ export const getPropertyIDByAddressLandArea = async (req, res) => {
         }
         res.status(500).json({ error: err.message });
     }
+};
+
+export const getPropertyIDByURL = async (req, res) => {
+  try {
+      // Validation (reuses propertyURLSchema — only needs realestate_url)
+      const validatedData = await propertyURLSchema.validate(req.query, { abortEarly: false });
+
+      // Call model
+      const result = await selectPropertyIDByURL(validatedData);
+
+      res.json(result);
+
+  } catch (err) {
+      if (err.name === 'ValidationError') {
+        return res.status(400).json({ errors: err.errors });
+      }
+      res.status(500).json({ error: err.message });
+  }
 };
 
 export const createNewPropertyInfo = async (req, res) => {
@@ -88,6 +101,42 @@ export const updatePropertyURL = async (req, res) => {
     }
 };
 
+export const updatePropertyDetails = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const propertyId = parseInt(id);
+
+    if (isNaN(propertyId)) {
+      return res.status(400).json({ error: "Invalid property ID" });
+    }
+
+    // Validate the scraped fields (all optional/nullable) plus the property_id
+    const validatedData = await propertyDetailsSchema.validate(
+      { ...req.body, property_id: propertyId },
+      { abortEarly: false }
+    );
+
+    const updatedProperty = await updatePropertyDetailsByID(validatedData);
+
+    if (!updatedProperty || Object.keys(updatedProperty).length === 0) {
+      return res.status(404).json({ error: "Property not found or no fields to update" });
+    }
+
+    return res.status(200).json({
+      message: "Property details updated successfully",
+      data: updatedProperty
+    });
+
+  } catch (err) {
+    if (err.name === "ValidationError") {
+      return res.status(400).json({ errors: err.errors });
+    }
+    console.error(err);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
+
+
 export const getRandomImageURLs = async (req, res) => {
   try {
   
@@ -101,14 +150,29 @@ export const getRandomImageURLs = async (req, res) => {
   }
 };
 
+// export const getDistinctSuburb = async (req, res) => {
+//   try {
+  
+//       // Call model
+//       const result = await selectDistinctSuburb();
+      
+//       res.json(result);
+  
+//   } catch (err) {
+//       res.status(500).json({ error: err.message });
+//   }
+// };
 export const getDistinctSuburb = async (req, res) => {
   try {
-  
-      // Call model
-      const result = await selectDistinctSuburb();
-      
-      res.json(result);
-  
+    let districts = req.query.districts;
+    if (!districts) districts = [];
+    else if (!Array.isArray(districts)) districts = districts.split(",");
+    districts = districts.map((d) => d.trim()).filter((d) => d && d !== "All");
+
+    const result = await selectDistinctSuburb(districts);
+
+    res.json(result);
+
   } catch (err) {
       res.status(500).json({ error: err.message });
   }

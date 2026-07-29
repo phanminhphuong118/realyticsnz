@@ -4,9 +4,9 @@ export const addressField = Yup.string()
   .trim()
   .required('address is required');
 
-export const landAreaField = Yup.number()
+export const floorAreaField = Yup.number()
   .nullable()
-  .typeError('land_area_m2 must be a number')
+  .typeError('floor_area_m2 must be a number')
 
 export const realestateURLField = Yup.string()
   .url('realestate_url must be a valid URL')
@@ -24,9 +24,9 @@ export const pageNumberField = Yup.number()
   .typeError('page_no must be a number')
   .required('page_no is required');
 
-export const cv_date_textField = Yup.string()
-.trim()
-.required('cv date is required');
+export const cv_dateField = Yup.date()
+.required('cv_date is required')
+.typeError('cv_date must be a valid date');
 
 export const cv_value_textField = Yup.string()
 .trim()
@@ -50,3 +50,47 @@ export const suburb = Yup.string()
 export const property_type = Yup.string()
   .trim()
   .required('property_type required');
+
+export const landAreaField = Yup.number()
+  .nullable()
+  .typeError('land_area_m2 must be a number');
+
+export const bedroomsField = Yup.number()
+  .nullable()
+  .typeError('bedrooms must be a number');
+
+export const bathroomsField = Yup.number()
+  .nullable()
+  .typeError('bathrooms must be a number');
+
+export const garagesField = Yup.number()
+  .nullable()
+  .typeError('garages must be a number');
+
+export const landValueField = Yup.number()
+  .nullable()
+  .typeError('land_value must be a number');
+
+export const improvementValueField = Yup.number()
+  .nullable()
+  .typeError('improvement_value must be a number');
+
+export const capitalValuationDateField = Yup.date()
+  .nullable()
+  .typeError('capital_valuation_date must be a valid date');
+
+export const statusField = Yup.string()
+  .nullable()
+  .trim();
+
+export const soldPriceField = Yup.number()
+  .nullable()
+  .typeError('sold_price must be a number');
+
+export const saleHistoryDateField = Yup.date()
+  .nullable()
+  .typeError('sale_history_date must be a valid date');
+export const daysOnMarketField = Yup.number()
+  .nullable()
+  .integer('days_on_market must be a whole number')
+  .typeError('days_on_market must be a number');
