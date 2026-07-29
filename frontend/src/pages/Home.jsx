@@ -69,22 +69,31 @@ function Home() {
           </div>
 
           {/* ✅ Buttons */}
-          <div className="flex gap-4 justify-center">
+          <div className="flex flex-col items-center gap-5">
 
-            {/* Secondary button */}
-            <button 
-              onClick={() => navigate("/properties")}
-              className="border border-gray-300 bg-gray-100 px-6 py-3 rounded-lg font-medium hover:bg-black hover:text-white transition">
-              Get Home Recommendations
+            {/* Primary CTA */}
+            <button
+              onClick={() => navigate("/buyingpower")}
+              className="w-full max-w-sm bg-gray-800 text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-black transition"
+            >
+              Calculate Buying Power
             </button>
-            
-            {/* Primary button */}
-            <button 
-            onClick={() => navigate("/analytics")}
-            className="border border-gray-300 bg-gray-100 px-6 py-3 rounded-lg font-medium hover:bg-black hover:text-white transition">
-            {/* Calculate Home Buy Ability  */}
-            View Analytics Insights
-            </button>
+
+            {/* Secondary pair */}
+            <div className="flex flex-wrap gap-3 justify-center">
+              <button
+                onClick={() => navigate("/properties")}
+                className="border border-gray-300 bg-gray-100 px-5 py-2.5 rounded-lg text-base font-medium hover:bg-black hover:text-white transition"
+              >
+                Get Home Recommendations
+              </button>
+              <button
+                onClick={() => navigate("/analytics")}
+                className="border border-gray-300 bg-gray-100 px-5 py-2.5 rounded-lg text-base font-medium hover:bg-black hover:text-white transition"
+              >
+                View Analytics Insights
+              </button>
+            </div>
 
           </div>
         </div>

@@ -28,6 +28,7 @@ import Home from "./pages/Home";
 import Properties from "./pages/Properties";
 import Analytics from "./pages/Analytics";
 import AboutPage from "./pages/About";
+import BuyingPower from "./pages/BuyingPower";
 
 // Initialize Google Analytics Tags here
 ReactGA.initialize("G-KPGME9TRM4");
@@ -52,6 +53,7 @@ function App() {
         <Route path="/" element={<AppLayout />}>
           <Route index element={<Navigate to="/home" />} />
           <Route path="home" element={<Home />} />
+          <Route path="buyingpower" element={<BuyingPower />} />
           <Route path="properties" element={<Properties />} />
           <Route path="analytics" element={<Analytics />} />
           <Route path="about" element={<AboutPage />} />

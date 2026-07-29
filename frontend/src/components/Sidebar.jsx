@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { FiHome, FiUsers, FiBarChart, FiInfo, FiMenu, FiX } from "react-icons/fi";
+import { FiHome, FiUsers, FiBarChart, FiInfo, FiMenu, FiX, FiDollarSign } from "react-icons/fi";
 import Logo from "../assets/Logo.png"
 
 const Sidebar = () => {
@@ -9,8 +9,10 @@ const Sidebar = () => {
 
   const menuItems = [
     { name: "Home", path: "/home", icon: <FiUsers /> },
+    { name: "Buying Power", path: "/buyingpower", icon: <FiDollarSign /> },
     { name: "Properties", path: "/properties", icon: <FiHome /> },
     { name: "Analytics", path: "/analytics", icon: <FiBarChart /> },
+    // { name: "Analytics2", path: "/analytics2", icon: <FiBarChart /> },
     { name: "About", path: "/about", icon: <FiInfo /> },
   ];
 

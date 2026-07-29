@@ -137,8 +137,8 @@ export default function AboutPage() {
           />
           <FeatureCard
             tag="In progress"
-            title="Historical Price Analytics"
-            description="Access deeper insights through historical property data and interactive dashboards over time."
+            title="Price Analytics"
+            description="Access deeper insights through interactive dashboards and historical property data."
           />
           <FeatureCard
             tag="Planned"

@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 
-export default function MultiSelect({ options = [], onChange }) {
+export default function MultiSelect({ options = [], value = [], onChange, className = "" }) {
   const [search, setSearch] = useState("");
-  const [selected, setSelected] = useState([]);
   const [open, setOpen] = useState(false);
 
   const containerRef = useRef(null);
@@ -25,32 +24,32 @@ export default function MultiSelect({ options = [], onChange }) {
       opt &&
       opt.label &&
       opt.label.toLowerCase().includes(search.toLowerCase()) &&
-      !selected.some((s) => s.value === opt.value)
+      !value.some((s) => s.value === opt.value)
   );
 
-  // Add option to selected
+  // Add option — always derive the new list from the current `value` prop,
+  // never from internal state, so this stays in sync with whatever the
+  // parent (or localStorage restore) has set.
   const addOption = (opt) => {
-    const newSelected = [...selected, opt];
-    setSelected(newSelected);
+    const newSelected = [...value, opt];
     setSearch("");
     if (onChange) onChange(newSelected); // notify parent
   };
 
   // Remove option from selected
   const removeOption = (opt) => {
-    const newSelected = selected.filter((o) => o.value !== opt.value);
-    setSelected(newSelected);
+    const newSelected = value.filter((o) => o.value !== opt.value);
     if (onChange) onChange(newSelected); // notify parent
   };
 
   return (
-    <div className="w-full max-w-md relative" ref={containerRef}>
+    <div className={`w-full max-w-md relative ${className}`} ref={containerRef}>
       {/* Input + Selected Tags */}
       <div
         className="flex flex-wrap items-center gap-2 border rounded-lg px-3 py-2 cursor-text focus-within:ring-2 focus-within:ring-blue-500"
         onClick={() => setOpen(true)}
       >
-        {selected.slice(0, MAX_VISIBLE).map((item) => (
+        {value.slice(0, MAX_VISIBLE).map((item) => (
           <span
             key={item.value}
             className="bg-blue-100 text-blue-700 text-sm px-2 py-1 rounded flex items-center gap-1"
@@ -69,9 +68,9 @@ export default function MultiSelect({ options = [], onChange }) {
         ))}
 
         {/* +X more */}
-        {selected.length > MAX_VISIBLE && (
+        {value.length > MAX_VISIBLE && (
           <span className="text-sm text-gray-500">
-            +{selected.length - MAX_VISIBLE} more
+            +{value.length - MAX_VISIBLE} more
           </span>
         )}
 
