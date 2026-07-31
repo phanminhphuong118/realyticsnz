@@ -131,19 +131,14 @@ export default function AboutPage() {
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl">
           <FeatureCard
-            tag="Coming soon"
-            title="Mortgage Affordability"
-            description="Compare your buying power across different banks to better understand your budget before committing."
+            tag="In progress"
+            title="AI Property Assistant"
+            description="A chatbot that helps recommend suitable properties based on your preferences and needs."
           />
           <FeatureCard
             tag="In progress"
-            title="Price Analytics"
-            description="Access deeper insights through interactive dashboards and historical property data."
-          />
-          <FeatureCard
-            tag="Planned"
-            title="AI Property Assistant"
-            description="A chatbot that helps recommend suitable properties based on your preferences and needs."
+            title="Trend Analytics"
+            description="Access deeper insights through historical property data."
           />
         </div>
       </section>
