@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { FiHome, FiUsers, FiBarChart, FiInfo, FiMenu, FiX, FiDollarSign } from "react-icons/fi";
-import Logo from "../assets/Logo.png"
+import Logo from "../assets/logo.png"
 
 const Sidebar = () => {
 
@@ -23,7 +23,9 @@ const Sidebar = () => {
       {/* Logo / Title */}
 
       <div className="flex items-center">
-        <img src={Logo} alt="RealyticsNZ logo" className="w-64" />
+        <Link to="/home">
+          <img src={Logo} alt="RealyticsNZ logo" className="w-64" />
+        </Link>
       </div>
 
       {/* Menu */}
@@ -49,7 +51,9 @@ const Sidebar = () => {
     {/* ── MOBILE: fixed top navbar (hidden on desktop) ── */}
     <header className="md:hidden fixed top-0 left-0 right-0 z-[1001] bg-gray-800 text-white">
         <div className="flex items-center justify-between px-4 h-16">
-          <img src={Logo} alt="RealyticsNZ logo" className="h-10 w-auto" />
+          <Link to="/home">
+            <img src={Logo} alt="RealyticsNZ logo" className="h-10 w-auto" />
+          </Link>
 
           <button
             onClick={() => setMenuOpen((prev) => !prev)}
