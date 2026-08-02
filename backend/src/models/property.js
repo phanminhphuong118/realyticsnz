@@ -428,41 +428,34 @@ export const searchProperties = async ({
 
 export const select20latestHouseSales = async () => {
   const query = `
-    WITH earliest_listing AS (
-      SELECT 
-        realestate_url,
-        MIN(listing_date) AS earliest_listing_date
-      FROM property_listing
-      WHERE listing_date >= NOW() - INTERVAL '168 hours'
-      GROUP BY realestate_url
-    ),
-    latest_sale_price AS (
-      SELECT DISTINCT ON (id) *
-      FROM property_sale_price
-      ORDER BY id, created_at DESC
-    )
-    SELECT
-      p.created_at,
-      p.id,
-      p.realestate_url,
-      p.image_url, 
-      p.address, 
-      p.floor_area_m2, 
-      p.geojson_suburb AS suburb,
-      p.district,
-      c.cv_date,
-      c.cv_value,
-      ls.pricing_method,
-      ls.price,
-      COALESCE(ls.price, c.cv_value) AS final_price
-    FROM property_info p
-    INNER JOIN cv_most_recent c ON p.id = c.id
-    LEFT JOIN latest_sale_price ls ON ls.id = p.id
-    INNER JOIN earliest_listing l ON l.realestate_url = p.realestate_url
-    WHERE p.property_type in ('House','Townhouse')
-    AND ls.pricing_method not like '%per week%'
-    ORDER BY l.earliest_listing_date ASC
-    LIMIT 20
+  with latest_sale_price AS (
+    SELECT DISTINCT ON (id) *
+    FROM property_sale_price
+    ORDER BY id, created_at DESC
+  )
+  SELECT
+   p.sale_history_date,
+    p.created_at,
+    p.id,
+    p.realestate_url,
+    p.image_url, 
+    p.address, 
+    p.floor_area_m2, 
+    p.geojson_suburb AS suburb,
+    p.district,
+    c.cv_date,
+    c.cv_value,
+    ls.pricing_method,
+    ls.price,
+    COALESCE(ls.price, c.cv_value) AS final_price
+  FROM property_info p
+  INNER JOIN cv_most_recent c ON p.id = c.id
+  LEFT JOIN latest_sale_price ls ON ls.id = p.id
+  WHERE p.property_type in ('House','Townhouse')
+  AND ls.pricing_method not like '%per week%'
+  AND p.sale_history_date is not null
+  ORDER BY p.sale_history_date DESC
+  LIMIT 20
   `;
 
   try {
