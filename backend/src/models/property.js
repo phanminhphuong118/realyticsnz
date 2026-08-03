@@ -318,13 +318,13 @@ export const searchProperties = async ({
     let minPriceFilter = '';
     if (min_price != null) {
       values.push(min_price);
-      minPriceFilter = `AND (final_price IS NULL OR final_price >= $${values.length})`;
+      minPriceFilter = `AND final_price >= $${values.length}`;
     }
 
     let maxPriceFilter = '';
     if (max_price != null) {
       values.push(max_price);
-      maxPriceFilter = `AND (final_price IS NULL OR final_price <= $${values.length})`;
+      maxPriceFilter = `AND final_price <= $${values.length}`;
     }
 
     let minAreaFilter = '';
@@ -342,13 +342,13 @@ export const searchProperties = async ({
     let minBedroomsFilter = '';
     if (min_bedrooms != null) {
       values.push(min_bedrooms);
-      minBedroomsFilter = `AND (bedrooms IS NULL OR bedrooms >= $${values.length})`;
+      minBedroomsFilter = `AND bedrooms >= $${values.length}`;
     }
 
     let minBathroomsFilter = '';
     if (min_bathrooms != null) {
       values.push(min_bathrooms);
-      minBathroomsFilter = `AND (bathrooms IS NULL OR bathrooms >= $${values.length})`;
+      minBathroomsFilter = `AND bathrooms >= $${values.length}`;
     }
 
     let garageFilter = '';
