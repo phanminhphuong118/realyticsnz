@@ -1,23 +1,3 @@
-// import { BrowserRouter, Routes, Route } from "react-router-dom";
-// import Navbar from "./components/Navbar";
-// import Home from "./pages/Home";
-// import Properties from "./pages/Properties";
-// import Analytics from "./pages/Analytics";
-
-// export default function AppRoutes() {
-//   return (
-//     <BrowserRouter>
-//       <Navbar />
-//       <Routes>
-//         <Route path="/home" element={<Home />} />
-//         <Route path="/properties" element={<Properties />} />
-//         <Route path="/analytics" element={<Analytics />} />
-//       </Routes>
-//     </BrowserRouter>
-//   );
-// }   
-
-
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import ReactGA from "react-ga4";
