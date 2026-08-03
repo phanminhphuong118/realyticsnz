@@ -491,7 +491,7 @@ export default function Properties() {
         {loading ? (
           <p className="text-gray-500 pl-7">Loading...</p>
         ) : sortedResults.length === 0 ? (
-          <p className="text-gray-500 pl-7">Total of {results.length} listings. Please recheck your filterings.</p>
+          <p className="text-gray-500 pl-7">Total of {results.length} listings. Please use the dashboard on the Analytics page to verify whether any properties match your selected filters.</p>
         ) : (
           <p className="text-gray-500 pl-7">Total of {results.length} listings. {note}</p>
         )}
