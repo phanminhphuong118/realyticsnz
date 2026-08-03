@@ -357,7 +357,7 @@ export default function Properties() {
 
             {/* Price Range */}
             <div className="flex flex-col">
-              <label className="mb-2 text-sm font-semibold text-gray-700">Price Range ($)</label>
+              <label className="mb-2 text-sm font-semibold text-gray-700">Price Range (Listed or CV Value, $)</label>
               <div className="flex gap-2">
                 <input type="number" placeholder="Min" value={minPrice}
                   onChange={(e) => setMinPrice(e.target.value)}
