@@ -3,12 +3,6 @@ dotenv.config();
 
 import express from 'express';
 import cors from "cors";
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 const PORT = process.env.PORT || 1433;
 
@@ -23,14 +17,12 @@ const MAINTENANCE_MODE = false;
 
 app.use((req, res, next) => {
   if (MAINTENANCE_MODE) {
-    return res.sendFile(path.join(__dirname, '../public', 'maintenance.html'));
+    return res.status(503).json({ error: 'Service temporarily unavailable for maintenance' });
   }
   next();
 });
 
 // ── Routes ──
-app.use(express.static(path.join(__dirname, '../public')));
-
 app.get("/", (req, res) => { res.send("API is running..."); });
 
 import listinghistory from './routes/listingRoutes.js';
@@ -48,22 +40,23 @@ app.use('/api/propertyprice', propertyprice);
 import tableauRoutes from './routes/tableauRoutes.js';
 app.use('/api/tableau', tableauRoutes);
 
-// ✅ SPA fallback LAST
+// ✅ 404 fallback LAST
 app.use((req, res) => {
-  if (MAINTENANCE_MODE) {
-    return res.sendFile(path.join(__dirname, '../public', 'maintenance.html'));
-  }
-  res.sendFile(path.join(__dirname, '../public/index.html'));
+  res.status(404).json({ error: 'Not found' });
 });
 
-// ✅ Start server first
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// ✅ Only listen on a real port outside of Vercel's serverless runtime —
+// Vercel invokes the exported app directly as a request handler.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
 
 // ✅ DB connects separately — won't crash server if it fails
-// import { connectDB } from './config/db.js';
 import { connectDB } from './config/db.js';
 
 connectDB().catch(err => {
   console.error('❌ DB connection failed:', err.message);
   console.log('⚠️  Server still running — maintenance page is active');
 });
+
+export default app;
